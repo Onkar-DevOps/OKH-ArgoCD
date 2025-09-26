@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Application
+metadata:
+  name: my-argo-app
+  namespace: argocd-a
+spec:
+  destination:
+    namespace: my-aks-pod
+    server: 'https://kubernetes.default.svc'
+  project: default
+  source:
+    path: myCode
+    repoURL: 'https://github.com/my-org/my-repo.git'
+    targetRevision: Main
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
